@@ -1,46 +1,88 @@
+<h1 align="center">⚡ ESP8266 Smart Switch com SinricPro</h1>
 
-This directory is intended for project specific (private) libraries.
-PlatformIO will compile them to static libraries and link into the executable file.
+<p align="center">
+  <img src="https://img.shields.io/badge/Plataforma-Arduino-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Dispositivo-ESP8266-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Compatível-Alexa%20%7C%20Google%20Home-blueviolet?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Versão-1.1.0-lightgrey?style=for-the-badge">
+</p>
 
-The source code of each library should be placed in a separate directory
-("lib/your_library_name/[Code]").
+---
 
-For example, see the structure of the following example libraries `Foo` and `Bar`:
+## 🧭 Sumário
+- [📖 Sobre o Projeto](#-sobre-o-projeto)
+- [✨ Funcionalidades](#-funcionalidades)
+- [🧱 Hardware Necessário](#-hardware-necessário)
+- [⚙️ Ligações dos Pinos](#️-ligações-dos-pinos)
+- [💾 Configuração do Código](#-configuração-do-código)
+- [📦 Bibliotecas Necessárias](#-bibliotecas-necessárias)
+- [🚀 Como Executar](#-como-executar)
+- [🔄 Fluxo de Funcionamento](#-fluxo-de-funcionamento)
+- [🧩 Estrutura do Código](#-estrutura-do-código)
+- [🧠 Boas Práticas de Código](#-boas-práticas-de-código)
+- [🪛 Dicas de Depuração](#-dicas-de-depuração)
+- [🔮 Melhorias Futuras](#-melhorias-futuras)
+- [🧑‍💻 Autor](#-autor)
+- [📜 Licença](#-licença)
 
-|--lib
-|  |
-|  |--Bar
-|  |  |--docs
-|  |  |--examples
-|  |  |--src
-|  |     |- Bar.c
-|  |     |- Bar.h
-|  |  |- library.json (optional. for custom build options, etc) https://docs.platformio.org/page/librarymanager/config.html
-|  |
-|  |--Foo
-|  |  |- Foo.c
-|  |  |- Foo.h
-|  |
-|  |- README --> THIS FILE
-|
-|- platformio.ini
-|--src
-   |- main.c
+---
 
-Example contents of `src/main.c` using Foo and Bar:
-```
-#include <Foo.h>
-#include <Bar.h>
+## 📖 Sobre o Projeto
 
-int main (void)
-{
-  ...
-}
+O **ESP8266 Smart Switch** é um projeto de **automação residencial** que transforma seu ESP8266 em um **interruptor Wi-Fi inteligente**.  
+Ele pode ser controlado:
+- 🔘 Manualmente (botão físico)
+- ☁️ Remotamente (via aplicativo ou assistente de voz)
 
-```
+O sistema utiliza a plataforma **SinricPro**, permitindo integração com **Alexa**, **Google Home**, e outros serviços de voz IoT.
 
-The PlatformIO Library Dependency Finder will find automatically dependent
-libraries by scanning project source files.
+---
 
-More information about PlatformIO Library Dependency Finder
-- https://docs.platformio.org/page/librarymanager/ldf.html
+## ✨ Funcionalidades
+
+- 🔌 Controle de relé local e remoto  
+- 📱 Conexão direta com o aplicativo SinricPro  
+- 🗣️ Integração com Alexa e Google Assistant  
+- 🔄 Sincronização entre botão físico e app  
+- 🧠 Armazenamento de estado do relé  
+- 💬 Log em tempo real via monitor serial  
+- 🔁 Reconexão automática ao Wi-Fi  
+- 🛡️ Proteção contra acionamentos múltiplos rápidos  
+
+---
+
+## 🧱 Hardware Necessário
+
+| Componente           | Função                                  |
+|----------------------|------------------------------------------|
+| ESP8266 (NodeMCU)    | Microcontrolador principal               |
+| Módulo Relé 5V        | Controle de carga (lâmpada, tomada, etc) |
+| Botão físico          | Acionamento manual                      |
+| Fonte 5V              | Alimentação do circuito                 |
+| Jumpers               | Conexão entre os componentes            |
+
+---
+
+## ⚙️ Ligações dos Pinos
+
+| Componente     | Pino ESP8266 | Tipo      | Observação |
+|----------------|---------------|-----------|-------------|
+| Botão físico   | D3 (GPIO 0)   | Entrada   | Usa `INPUT_PULLUP` |
+| Módulo Relé    | D1 (GPIO 5)   | Saída     | Ativo em nível **LOW** |
+
+🟢 **Lógica do relé:**  
+- `HIGH` → Relé **desligado**  
+- `LOW` → Relé **ligado**
+
+---
+
+## 💾 Configuração do Código
+
+Antes de enviar o código, substitua as credenciais abaixo:
+
+```cpp
+#define WIFI_SSID   "SEU_WIFI_AQUI"
+#define WIFI_PASS   "SUA_SENHA_AQUI"
+#define APP_KEY     "SUA_APP_KEY_AQUI"
+#define APP_SECRET  "SEU_APP_SECRET_AQUI"
+#define SWITCH_ID   "SEU_SWITCH_ID_AQUI"
